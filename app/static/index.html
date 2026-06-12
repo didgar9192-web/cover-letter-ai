@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cover Letter AI — Personalized Cover Letter Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-badge">AI Cover Letter Agent</div>
+      <h1>Turn your resume into a tailored cover letter</h1>
+      <p class="hero-sub">
+        Upload your resume, add a job URL or description, and get a personalized cover letter
+        as a Word document and PDF — matched to what the role actually asks for.
+      </p>
+      <div class="access-chips">
+        <span class="chip">🌐 Web</span>
+        <span class="chip">📧 Email</span>
+        <span class="chip">📱 SMS</span>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="card form-card">
+        <h2>Create your cover letter</h2>
+        <form id="cover-letter-form" enctype="multipart/form-data">
+          <div class="field">
+            <label for="resume">Your resume <span class="req">*</span></label>
+            <div class="dropzone" id="dropzone">
+              <input type="file" id="resume" name="resume" accept=".pdf,.docx,.doc" required />
+              <div class="dropzone-content">
+                <span class="dropzone-icon">📄</span>
+                <p>Drop PDF or Word file here, or <strong>browse</strong></p>
+                <p class="hint">.pdf, .docx — max 10 MB</p>
+              </div>
+              <p class="file-name" id="file-name"></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="job_url">Job listing URL</label>
+            <input type="url" id="job_url" name="job_url" placeholder="https://www.linkedin.com/jobs/view/..." />
+          </div>
+
+          <div class="divider"><span>or paste description</span></div>
+
+          <div class="field">
+            <label for="job_text">Job description (optional)</label>
+            <textarea id="job_text" name="job_text" rows="5" placeholder="Paste the full job description if you don't have a URL..."></textarea>
+          </div>
+
+          <details class="notify-details">
+            <summary>Get results via email or phone (optional)</summary>
+            <div class="field">
+              <label for="notify_email">Email</label>
+              <input type="email" id="notify_email" name="notify_email" placeholder="you@email.com" />
+            </div>
+            <div class="field">
+              <label for="notify_phone">Phone (SMS)</label>
+              <input type="tel" id="notify_phone" name="notify_phone" placeholder="+1 555 123 4567" />
+            </div>
+          </details>
+
+          <button type="submit" class="btn-primary" id="submit-btn">
+            <span class="btn-text">Generate Cover Letter</span>
+            <span class="btn-loading" hidden>Writing with AI…</span>
+          </button>
+        </form>
+      </section>
+
+      <section class="card results-card" id="results" hidden>
+        <div class="score-ring" id="score-ring">
+          <span class="score-value" id="score-value">0</span>
+          <span class="score-label">Match</span>
+        </div>
+        <h2 id="result-title">Results</h2>
+        <p class="result-company" id="result-company"></p>
+        <p class="summary" id="result-summary"></p>
+
+        <div class="downloads" id="downloads">
+          <a class="download-btn docx" id="dl-docx" href="#" download>⬇ Download Word (.docx)</a>
+          <a class="download-btn pdf" id="dl-pdf" href="#" download>⬇ Download PDF</a>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-block">
+            <h3>Key qualifications</h3>
+            <ul id="qualifications-list"></ul>
+          </div>
+          <div class="result-block">
+            <h3>Talking points</h3>
+            <ul id="talking-points-list"></ul>
+          </div>
+          <div class="result-block full-width">
+            <h3>Customization tips</h3>
+            <ul id="tips-list"></ul>
+          </div>
+        </div>
+
+        <details class="resume-preview">
+          <summary>Preview cover letter text</summary>
+          <pre id="letter-preview"></pre>
+        </details>
+      </section>
+    </main>
+
+    <section class="access-section">
+      <h2>Access via email or phone</h2>
+      <div class="access-grid">
+        <div class="access-card">
+          <h3>📧 Email</h3>
+          <p>Send an email with:</p>
+          <ol>
+            <li>A job listing URL in the subject or body</li>
+            <li>Your resume attached as PDF or Word</li>
+          </ol>
+          <p class="access-note">Configure SendGrid Inbound Parse to forward to <code>/webhooks/email</code></p>
+        </div>
+        <div class="access-card">
+          <h3>📱 SMS</h3>
+          <p>Text your Twilio number:</p>
+          <ol>
+            <li>Send the job listing URL first</li>
+            <li>Reply with your resume as an MMS attachment</li>
+          </ol>
+          <p class="access-note">Webhook: <code>/webhooks/sms</code></p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Cover Letter AI — personalized cover letters from your resume and any job listing</p>
+    </footer>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

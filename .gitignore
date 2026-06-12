@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+uploads/
+outputs/
+*.log
+.DS_Store
+node_modules/
+dist/
